@@ -25,7 +25,7 @@ public class Meny {
                     System.out.println("\n-- Add a new activity.Activity --");
                     System.out.println("Answer the following questions.");
 
-                    // 1. NAME
+                  
                     String name;
                     do {
                         System.out.print("Name: ");
@@ -38,7 +38,6 @@ public class Meny {
                     } while (name.isEmpty());
 
 
-                    // 2. PLACE
                     String place;
                     do {
                         System.out.print("Place: ");
