@@ -21,11 +21,8 @@ public class Meny {
             switch (option) {
 
                 case "1":
-                    // MENU 1.2
-                    System.out.println("\n-- Add a new activity.Activity --");
-                    System.out.println("Answer the following questions.");
+                    ConsolePrinter.showMenuTwo();
 
-                    // 1. NAME
                     String name;
                     do {
                         System.out.print("Name: ");
