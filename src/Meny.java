@@ -35,7 +35,6 @@ public class Meny {
                     } while (name.isEmpty());
 
 
-                    // 2. PLACE
                     String place;
                     do {
                         System.out.print("Place: ");
