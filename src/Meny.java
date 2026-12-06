@@ -25,15 +25,14 @@ public class Meny {
 
                     String name;
                     do {
-                        System.out.print("Name: ");
+                        ConsolePrinter.askName();
                         name = scanner.nextLine().trim();
 
                         if (name.isEmpty()) {
-                            System.out.println("Name cannot be empty.");
+                           ConsolePrinter.showIsEmpty();
                         }
 
                     } while (name.isEmpty());
-
 
                     String place;
                     do {
@@ -41,7 +40,7 @@ public class Meny {
                         place = scanner.nextLine().trim();
 
                         if (place.isEmpty()) {
-                            System.out.println("Place cannot be empty.");
+                           ConsolePrinter.showIsEmpty();
                         }
 
                     } while (place.isEmpty());
