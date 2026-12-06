@@ -3,11 +3,9 @@ package activity;
 public class Walking extends Activity {
 
         public Walking(String name, String place,
-                       FreeStatus isFree,
-                       int numberOfParticipants,
-                       TransportMode type) {
+                       FreeStatus isFree) {
 
-            super(name, place, isFree, numberOfParticipants, type);
+            super(name, place, isFree);
         }
     }
     /*

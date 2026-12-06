@@ -2,7 +2,6 @@
 import java.util.Scanner;
 
 import activity.FreeStatus;
-import activity.TransportMode;
 import console.ConsolePrinter;
 public class Meny {
 
@@ -66,57 +65,10 @@ public class Meny {
 
                     int participants = 0;
 
-                    do {
-                        System.out.print("Number of participants: ");
-                        String input = scanner.nextLine().trim();
-
-                        try {
-                            participants = Integer.parseInt(input);
-
-                            if (participants <= 0) {
-                                System.out.println("Enter a positive number.");
-                            }
-
-                        } catch (NumberFormatException e) {
-                            System.out.println("Invalid input. Enter a whole number.");
-                        }
-
-                    } while (participants <= 0);
-
-                    String transportMode;
-
-                    do {
-                        System.out.println("Choose transport mode:");
-                        System.out.println("Bike, Car, Foot, Bus, Subway, Another");
-                        System.out.print("Transport mode: ");
-
-                        transportMode = scanner.nextLine().trim();
-
-                        if (!transportMode.equalsIgnoreCase("bike") &&
-                                !transportMode.equalsIgnoreCase("car") &&
-                                !transportMode.equalsIgnoreCase("foot") &&
-                                !transportMode.equalsIgnoreCase("bus") &&
-                                !transportMode.equalsIgnoreCase("subway") &&
-                                !transportMode.equalsIgnoreCase("another")) {
-
-                            System.out.println("Invalid transport mode.");
-                        }
-
-                    } while (!transportMode.equalsIgnoreCase("bike") &&
-                            !transportMode.equalsIgnoreCase("car") &&
-                            !transportMode.equalsIgnoreCase("foot") &&
-                            !transportMode.equalsIgnoreCase("bus") &&
-                            !transportMode.equalsIgnoreCase("subway") &&
-                            !transportMode.equalsIgnoreCase("another"));
-
-                    TransportMode transport = InputHelper.convertTransportMode(transportMode);
-
                     CustomActivity activity = new CustomActivity(
                             name,
                             place,
-                            freeStatus,
-                            participants,
-                            transport
+                            freeStatus
                     );
 
                     activityService.addActivity(activity);
@@ -128,13 +80,10 @@ public class Meny {
                     System.out.println("Name: " + name + "---");
                     System.out.print("Place: " + place + "---");
                     System.out.print("Is free: " + isFree + "---");
-                    System.out.print("Participants: " + participants + "---");
-                    System.out.print("Transport: " + transportMode );
 
                     break;
 
-
-                case "2":
+                    case "2":
                     System.out.println("\n-- Available Activities --");
                     activityService.showAllActivities();
                     break;

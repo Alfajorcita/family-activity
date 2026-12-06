@@ -1,5 +1,4 @@
 import activity.FreeStatus;
-import activity.TransportMode;
 
 public class InputHelper {
 
@@ -11,13 +10,6 @@ public class InputHelper {
             case "X" -> FreeStatus.UNKNOWN;
             default -> throw new IllegalArgumentException("Invalid option");
         };
-    }
-
-    public static TransportMode convertTransportMode(String answer) {
-
-        return TransportMode.valueOf(
-                answer.trim().toUpperCase()
-        );
     }
 }
 

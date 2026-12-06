@@ -3,11 +3,9 @@ package activity;
 public class EatingOut extends Activity {
 
     public EatingOut(String name, String place,
-                     FreeStatus isFree,
-                     int numberOfParticipants,
-                     TransportMode type) {
+                     FreeStatus isFree) {
 
-        super(name, place, isFree, numberOfParticipants, type);
+        super(name, place, isFree);
     }
 }
 
