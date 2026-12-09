@@ -1,8 +1,7 @@
-
 import java.util.Scanner;
-
 import activity.FreeStatus;
 import console.ConsolePrinter;
+
 public class Meny {
 
     public static void main(String[] args) {
@@ -14,86 +13,39 @@ public class Meny {
 
         do {
             ConsolePrinter.showMainMenu();
-
             option = scanner.nextLine().trim();
 
             switch (option) {
 
-                case "1":
+                case "1" -> {
                     ConsolePrinter.showMenuTwo();
 
-                    String name;
-                    do {
-                        ConsolePrinter.askName();
-                        name = scanner.nextLine().trim();
-
-                        if (name.isEmpty()) {
-                           ConsolePrinter.showIsEmpty();
-                        }
-
-                    } while (name.isEmpty());
-
-                    String place;
-                    do {
-                        System.out.print("Place: ");
-                        place = scanner.nextLine().trim();
-
-                        if (place.isEmpty()) {
-                           ConsolePrinter.showIsEmpty();
-                        }
-
-                    } while (place.isEmpty());
-
-                    String isFree;
-
-                    do {
-                        System.out.print("Is it free? (Y/N/X - I don't know): ");
-                        isFree = scanner.nextLine().trim().toUpperCase();
-
-                        if (!isFree.equals("Y") &&
-                                !isFree.equals("N") &&
-                                !isFree.equals("X")) {
-
-                            System.out.println("Invalid option. Enter Y, N or X.");
-                        }
-
-                    } while (!isFree.equals("Y") &&
-                            !isFree.equals("N") &&
-                            !isFree.equals("X"));
+                    String name = InputHelper.readRequired(scanner, "Name: ");
+                    String place = InputHelper.readRequired(scanner, "Place: ");
+                    String isFree = InputHelper.readFreeOption(scanner);
 
                     FreeStatus freeStatus = InputHelper.convertFreeStatus(isFree);
 
-                    int participants = 0;
-
                     CustomActivity activity = new CustomActivity(
-                            name,
-                            place,
-                            freeStatus
-                    );
+                            name, place, freeStatus);
 
                     activityService.addActivity(activity);
-                    fileManager.saveActivity(activity); //
+                    fileManager.saveActivity(activity);
 
-                    System.out.println("Activities saved: " + activityService.activities.size());
+                    System.out.println("Activities saved: "
+                            + activityService.activities.size());
 
-                    System.out.println("\n-- activity.Activity added! --");
-                    System.out.println("Name: " + name + "---");
-                    System.out.print("Place: " + place + "---");
-                    System.out.print("Is free: " + isFree + "---");
+                    ConsolePrinter.showActivityAdded(name, place, isFree);
+                }
 
-                    break;
-
-                    case "2":
+                case "2" -> {
                     System.out.println("\n-- Available Activities --");
                     activityService.showAllActivities();
-                    break;
+                }
 
-                case "3":
-                    System.out.println("Goodbye!");
-                    break;
+                case "3" -> System.out.println("Goodbye!");
 
-                default:
-                    System.out.println("Invalid option. Please enter 1, 2 or 3.");
+                default -> System.out.println("Invalid option. Please enter 1, 2 or 3.");
             }
 
         } while (!option.equals("3"));

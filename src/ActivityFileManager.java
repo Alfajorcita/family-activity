@@ -9,12 +9,11 @@ import java.io.IOException;
 
         public void saveActivity(Activity activity) {
 
-            try (FileWriter writer = new FileWriter("activities.json", true)) { //
+            try (FileWriter writer = new FileWriter("activities.json", true)) {
 
                 gson.toJson(activity, writer);
 
                 writer.write(System.lineSeparator());
-
 
                 System.out.println("activity.Activity saved to file!");
 

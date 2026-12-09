@@ -3,16 +3,33 @@ package console;
 public class ConsolePrinter {
 
     public static void showMainMenu() {
-        System.out.println("\n-- Welcome to Family Activities --");
-        System.out.println("\n1 - Add activity");
-        System.out.println("2 - Find an activity");
-        System.out.println("3 - Exit program");
-        System.out.print("Choose an option: ");
+        System.out.print("""
+
+            -- Welcome to Family Activities --
+            
+            1 - Add activity
+            2 - Find an activity
+            3 - Exit program
+            Choose an option: """);
     }
 
     public static void showMenuTwo() {
-        System.out.println("\n-- Add a new activity.Activity --");
-        System.out.println("Answer the following questions.");
+        System.out.print("""
+
+            -- Add a new activity --
+            Answer the following questions.
+            """);
+    }
+
+    public static void showActivityAdded(String name, String place,
+                                         String isFree) {
+        System.out.printf("""
+
+            -- Activity added! --
+            Name: %s
+            Place: %s
+            Is free: %s
+            """, name, place, isFree);
     }
 
     public static void askName() {
@@ -23,7 +40,7 @@ public class ConsolePrinter {
         System.out.println("This field cannot be empty");
     }
 
-    public static void askplace() {
+    public static void askPlace() {
         System.out.print("Place: ");
     }
 
