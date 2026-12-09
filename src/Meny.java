@@ -1,4 +1,6 @@
 import java.util.Scanner;
+
+import activity.Activity;
 import activity.FreeStatus;
 import console.ConsolePrinter;
 
@@ -9,6 +11,10 @@ public class Meny {
         Scanner scanner = new Scanner(System.in);
         ActivityService activityService = new ActivityService();
         ActivityFileManager fileManager = new ActivityFileManager();
+
+        for (Activity activity : fileManager.loadActivities()) {
+            activityService.addActivity(activity);
+        }
         String option;
 
         do {
