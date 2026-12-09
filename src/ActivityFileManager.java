@@ -1,27 +1,30 @@
 import activity.Activity;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.List;
 
-    public class ActivityFileManager {
+public class ActivityFileManager {
 
-        private Gson gson = new Gson();
+    private final Gson gson = new GsonBuilder()
+            .setPrettyPrinting()
+            .create();
 
-        public void saveActivity(Activity activity) {
+    public void saveActivities(List<Activity> activities) {
 
-            try (FileWriter writer = new FileWriter("activities.json", true)) {
+        try (FileWriter writer = new FileWriter("activities.json")) {
 
-                gson.toJson(activity, writer);
+            gson.toJson(activities, writer);
 
-                writer.write(System.lineSeparator());
+            System.out.println("Activities saved to file!");
 
-                System.out.println("activity.Activity saved to file!");
-
-            } catch (IOException e) {
-                System.out.println("Error saving activity: " + e.getMessage());
-            }
+        } catch (IOException e) {
+            System.out.println("Error saving activities: " + e.getMessage());
         }
-        }
+    }
+}
 
 
 

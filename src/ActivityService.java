@@ -5,10 +5,14 @@ import java.util.List;
 
 public class ActivityService {
 
-    List<Activity>activities= new ArrayList<>();
+    private final List<Activity>activities= new ArrayList<>();
 
     public void addActivity(Activity activity) {
         activities.add(activity);
+    }
+
+    public List<Activity> getActivities() {
+        return List.copyOf(activities);
     }
 
     public void showAllActivities() {
@@ -21,6 +25,8 @@ public class ActivityService {
         for (Activity activity : activities) {
             System.out.println(activity.getName() + " - " + activity.getPlace());
         }
+
+
     }
 
 }

@@ -30,10 +30,10 @@ public class Meny {
                             name, place, freeStatus);
 
                     activityService.addActivity(activity);
-                    fileManager.saveActivity(activity);
+                    fileManager.saveActivities(activityService.getActivities());
 
                     System.out.println("Activities saved: "
-                            + activityService.activities.size());
+                            + activityService.getActivities().size());
 
                     ConsolePrinter.showActivityAdded(name, place, isFree);
                 }
